@@ -1,37 +1,3 @@
-name: Build Windows App
-
-on:
-  push:
-    branches: [ main ]
-  workflow_dispatch:
-
-jobs:
-  build-windows:
-    runs-on: windows-latest
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Flutter
-        uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-
-      - name: Enable Windows desktop
-        run: flutter config --enable-windows-desktop
-
-      - name: Get dependencies
-        run: flutter pub get
-
-      - name: Build Windows app
-        run: flutter build windows --release
-
-      - name: Upload Windows build
-        uses: actions/upload-artifact@v4
-        with:
-          name: Gamma-Tielt-Foto-Tools-Windows
-          path: build/windows/x64/runner/Release
 name: Build Windows (Release)
 
 on:
@@ -51,7 +17,6 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: stable
-          flutter-version: "stable"
 
       - name: Flutter pub get
         run: flutter pub get
@@ -63,11 +28,12 @@ jobs:
         shell: pwsh
         run: |
           $src = "build/windows/x64/runner/Release"
-          $dst = "Gamma_Tielt_Foto_Tools_Windows_Release.zip"
-          Compress-Archive -Path "$src\*" -DestinationPath $dst -Force
+          $dst = "Gamma_Tielt_-_Foto_Tools_Windows_Release.zip"
+          if (Test-Path $dst) { Remove-Item $dst -Force }
+          Compress-Archive -Path "$src\*" -DestinationPath $dst
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Gamma_Tielt_Foto_Tools_Windows_Release
-          path: Gamma_Tielt_Foto_Tools_Windows_Release.zip
+          name: Gamma_Tielt_-_Foto_Tools_Windows_Release
+          path: Gamma_Tielt_-_Foto_Tools_Windows_Release.zip
